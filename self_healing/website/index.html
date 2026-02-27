@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechPulse — Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <nav id="main-nav" class="navbar">
+        <div class="nav-brand">
+            <span class="logo">⚡</span>
+            <span id="brand-name" class="brand-text">TechPulse</span>
+        </div>
+        <ul id="nav-links" class="nav-menu">
+            <li><a id="nav-dashboard" class="nav-link active" href="#dashboard">Dashboard</a></li>
+            <li><a id="nav-analytics" class="nav-link" href="#analytics">Analytics</a></li>
+            <li><a id="nav-settings" class="nav-link" href="#settings">Settings</a></li>
+        </ul>
+        <div class="nav-actions">
+            <input id="search-input" class="search-bar" type="text" placeholder="Search..." />
+            <button id="notification-btn" class="icon-btn" title="Notifications">🔔</button>
+            <button id="profile-btn" class="icon-btn profile" title="Profile">OK</button>
+        </div>
+    </nav>
+
+    <header id="hero-section" class="hero">
+        <div class="hero-content">
+            <h1 id="hero-title" class="hero-title">Welcome back, Okan</h1>
+            <p id="hero-subtitle" class="hero-subtitle">Here is your overview for today.</p>
+            <button id="cta-button" class="btn btn-primary btn-large">Create Report</button>
+        </div>
+    </header>
+
+    <section id="stats-section" class="stats-grid">
+        <div id="card-users" class="stat-card">
+            <div class="stat-icon blue">👥</div>
+            <div class="stat-info">
+                <span id="users-count" class="stat-number">2,847</span>
+                <span class="stat-label">Active Users</span>
+            </div>
+            <span class="stat-trend positive">+12.5%</span>
+        </div>
+        <div id="card-revenue" class="stat-card">
+            <div class="stat-icon green">💰</div>
+            <div class="stat-info">
+                <span id="revenue-amount" class="stat-number">$48,920</span>
+                <span class="stat-label">Revenue</span>
+            </div>
+            <span class="stat-trend positive">+8.2%</span>
+        </div>
+        <div id="card-orders" class="stat-card">
+            <div class="stat-icon orange">📦</div>
+            <div class="stat-info">
+                <span id="orders-count" class="stat-number">384</span>
+                <span class="stat-label">Orders</span>
+            </div>
+            <span class="stat-trend negative">-3.1%</span>
+        </div>
+        <div id="card-rating" class="stat-card">
+            <div class="stat-icon purple">⭐</div>
+            <div class="stat-info">
+                <span id="rating-value" class="stat-number">4.8</span>
+                <span class="stat-label">Rating</span>
+            </div>
+            <span class="stat-trend positive">+0.3</span>
+        </div>
+    </section>
+
+    <main class="main-content">
+
+        <section id="contact-form-section" class="card form-card">
+            <h2 id="form-title" class="card-title">Add New Entry</h2>
+            <form id="entry-form" class="form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="input-name" class="form-label">Name</label>
+                        <input id="input-name" class="form-input" type="text" placeholder="John Doe" />
+                    </div>
+                    <div class="form-group">
+                        <label for="input-email" class="form-label">Email</label>
+                        <input id="input-email" class="form-input" type="email" placeholder="john@example.com" />
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="select-role" class="form-label">Role</label>
+                        <select id="select-role" class="form-select">
+                            <option value="">Please select</option>
+                            <option value="admin">Administrator</option>
+                            <option value="editor">Editor</option>
+                            <option value="viewer">Viewer</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="select-status" class="form-label">Status</label>
+                        <select id="select-status" class="form-select">
+                            <option value="active">Active</option>
+                            <option value="inactive">Inactive</option>
+                            <option value="pending">Pending</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="input-message" class="form-label">Message</label>
+                    <textarea id="input-message" class="form-textarea" rows="3" placeholder="Optional message..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="checkbox-label">
+                        <input id="checkbox-agree" class="form-checkbox" type="checkbox" />
+                        <span>I agree to the terms and conditions</span>
+                    </label>
+                </div>
+                <div class="form-actions">
+                    <button id="submit-btn" class="btn btn-primary" type="button">Save</button>
+                    <!-- AUTO_HEAL (96%): id="save-btn" — only ID changed, text & classes unchanged -->
+                    <!-- REVIEW (64%):   id="confirm-save" + text "Save and submit" — ID different, text slightly changed -->
+                    <!-- FAIL (14%):     <div id="xyz-99" class="wrapper container">Confirm and proceed</div> — everything different -->
+                    <button id="reset-btn" class="btn btn-secondary" type="reset">Reset</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="table-section" class="card table-card">
+            <div class="card-header">
+                <h2 id="table-title" class="card-title">Recent Activity</h2>
+                <button id="export-btn" class="btn btn-outline btn-small">Export</button>
+            </div>
+            <table id="activity-table" class="data-table">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Action</th>
+                        <th>Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr id="row-1" class="table-row">
+                        <td class="user-cell">
+                            <span class="avatar blue">AK</span>
+                            <span id="user-1-name">Anna Klein</span>
+                        </td>
+                        <td>Order placed</td>
+                        <td>Feb 23, 2026</td>
+                        <td><span id="status-1" class="badge badge-success">Completed</span></td>
+                    </tr>
+                    <tr id="row-2" class="table-row">
+                        <td class="user-cell">
+                            <span class="avatar green">TM</span>
+                            <span id="user-2-name">Tom Miller</span>
+                        </td>
+                        <td>Profile updated</td>
+                        <td>Feb 22, 2026</td>
+                        <td><span id="status-2" class="badge badge-info">In Progress</span></td>
+                    </tr>
+                    <tr id="row-3" class="table-row">
+                        <td class="user-cell">
+                            <span class="avatar orange">LS</span>
+                            <span id="user-3-name">Lisa Schmidt</span>
+                        </td>
+                        <td>Payment received</td>
+                        <td>Feb 21, 2026</td>
+                        <td><span id="status-3" class="badge badge-warning">Pending</span></td>
+                    </tr>
+                    <tr id="row-4" class="table-row">
+                        <td class="user-cell">
+                            <span class="avatar purple">JW</span>
+                            <span id="user-4-name">Jonas Weber</span>
+                        </td>
+                        <td>Account created</td>
+                        <td>Feb 20, 2026</td>
+                        <td><span id="status-4" class="badge badge-success">Completed</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <footer id="main-footer" class="footer">
+        <p id="footer-text" class="footer-text">© 2026 TechPulse. All rights reserved.</p>
+        <div class="footer-links">
+            <a id="footer-privacy" class="footer-link" href="#privacy">Privacy</a>
+            <a id="footer-imprint" class="footer-link" href="#imprint">Imprint</a>
+            <a id="footer-contact" class="footer-link" href="#contact">Contact</a>
+        </div>
+    </footer>
+
+</body>
+</html>

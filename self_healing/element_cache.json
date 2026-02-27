@@ -1,0 +1,428 @@
+{
+  "id=brand-name": {
+    "tag_name": "span",
+    "element_id": "brand-name",
+    "class_list": [
+      "brand-text"
+    ],
+    "visible_text": "TechPulse",
+    "xpath": "//*[@id=\"brand-name\"]",
+    "position_x": 73.0,
+    "position_y": 15.0,
+    "parent_tag": "div"
+  },
+  "id=nav-dashboard": {
+    "tag_name": "a",
+    "element_id": "nav-dashboard",
+    "class_list": [
+      "nav-link",
+      "active"
+    ],
+    "visible_text": "Dashboard",
+    "xpath": "//*[@id=\"nav-dashboard\"]",
+    "position_x": 218.0,
+    "position_y": 14.0,
+    "parent_tag": "li"
+  },
+  "id=nav-analytics": {
+    "tag_name": "a",
+    "element_id": "nav-analytics",
+    "class_list": [
+      "nav-link"
+    ],
+    "visible_text": "Analytics",
+    "xpath": "//*[@id=\"nav-analytics\"]",
+    "position_x": 325.0,
+    "position_y": 14.0,
+    "parent_tag": "li"
+  },
+  "id=nav-settings": {
+    "tag_name": "a",
+    "element_id": "nav-settings",
+    "class_list": [
+      "nav-link"
+    ],
+    "visible_text": "Settings",
+    "xpath": "//*[@id=\"nav-settings\"]",
+    "position_x": 420.0,
+    "position_y": 14.0,
+    "parent_tag": "li"
+  },
+  "id=search-input": {
+    "tag_name": "input",
+    "element_id": "search-input",
+    "class_list": [
+      "search-bar"
+    ],
+    "visible_text": "",
+    "xpath": "//*[@id=\"search-input\"]",
+    "position_x": 562.0,
+    "position_y": 15.0,
+    "parent_tag": "div"
+  },
+  "id=hero-title": {
+    "tag_name": "h1",
+    "element_id": "hero-title",
+    "class_list": [
+      "hero-title"
+    ],
+    "visible_text": "Welcome back, Okan",
+    "xpath": "//*[@id=\"hero-title\"]",
+    "position_x": 32.0,
+    "position_y": 112.0,
+    "parent_tag": "div"
+  },
+  "id=hero-subtitle": {
+    "tag_name": "p",
+    "element_id": "hero-subtitle",
+    "class_list": [
+      "hero-subtitle"
+    ],
+    "visible_text": "Here is your overview for today.",
+    "xpath": "//*[@id=\"hero-subtitle\"]",
+    "position_x": 32.0,
+    "position_y": 171.0,
+    "parent_tag": "div"
+  },
+  "id=cta-button": {
+    "tag_name": "button",
+    "element_id": "cta-button",
+    "class_list": [
+      "btn",
+      "btn-primary",
+      "btn-large"
+    ],
+    "visible_text": "Create Report",
+    "xpath": "//*[@id=\"cta-button\"]",
+    "position_x": 32.0,
+    "position_y": 222.0,
+    "parent_tag": "div"
+  },
+  "id=users-count": {
+    "tag_name": "span",
+    "element_id": "users-count",
+    "class_list": [
+      "stat-number"
+    ],
+    "visible_text": "2,847",
+    "xpath": "//*[@id=\"users-count\"]",
+    "position_x": 117.0,
+    "position_y": 312.0,
+    "parent_tag": "div"
+  },
+  "id=revenue-amount": {
+    "tag_name": "span",
+    "element_id": "revenue-amount",
+    "class_list": [
+      "stat-number"
+    ],
+    "visible_text": "$48,920",
+    "xpath": "//*[@id=\"revenue-amount\"]",
+    "position_x": 380.0,
+    "position_y": 322.0,
+    "parent_tag": "div"
+  },
+  "id=orders-count": {
+    "tag_name": "span",
+    "element_id": "orders-count",
+    "class_list": [
+      "stat-number"
+    ],
+    "visible_text": "384",
+    "xpath": "//*[@id=\"orders-count\"]",
+    "position_x": 664.0,
+    "position_y": 322.0,
+    "parent_tag": "div"
+  },
+  "id=rating-value": {
+    "tag_name": "span",
+    "element_id": "rating-value",
+    "class_list": [
+      "stat-number"
+    ],
+    "visible_text": "4.8",
+    "xpath": "//*[@id=\"rating-value\"]",
+    "position_x": 896.0,
+    "position_y": 322.0,
+    "parent_tag": "div"
+  },
+  "id=input-name": {
+    "tag_name": "input",
+    "element_id": "input-name",
+    "class_list": [
+      "form-input"
+    ],
+    "visible_text": "",
+    "xpath": "//*[@id=\"input-name\"]",
+    "position_x": 57.0,
+    "position_y": 543.0,
+    "parent_tag": "div"
+  },
+  "id=input-email": {
+    "tag_name": "input",
+    "element_id": "input-email",
+    "class_list": [
+      "form-input"
+    ],
+    "visible_text": "",
+    "xpath": "//*[@id=\"input-email\"]",
+    "position_x": 274.0,
+    "position_y": 543.0,
+    "parent_tag": "div"
+  },
+  "id=select-role": {
+    "tag_name": "select",
+    "element_id": "select-role",
+    "class_list": [
+      "form-select"
+    ],
+    "visible_text": "Please select\n                            Administrator\n                            Editor\n                            Viewer",
+    "xpath": "//*[@id=\"select-role\"]",
+    "position_x": 57.0,
+    "position_y": 626.0,
+    "parent_tag": "div"
+  },
+  "id=select-status": {
+    "tag_name": "select",
+    "element_id": "select-status",
+    "class_list": [
+      "form-select"
+    ],
+    "visible_text": "Active\n                            Inactive\n                            Pending",
+    "xpath": "//*[@id=\"select-status\"]",
+    "position_x": 274.0,
+    "position_y": 626.0,
+    "parent_tag": "div"
+  },
+  "id=input-message": {
+    "tag_name": "textarea",
+    "element_id": "input-message",
+    "class_list": [
+      "form-textarea"
+    ],
+    "visible_text": "",
+    "xpath": "//*[@id=\"input-message\"]",
+    "position_x": 57.0,
+    "position_y": 710.0,
+    "parent_tag": "div"
+  },
+  "id=checkbox-agree": {
+    "tag_name": "input",
+    "element_id": "checkbox-agree",
+    "class_list": [
+      "form-checkbox"
+    ],
+    "visible_text": "",
+    "xpath": "//*[@id=\"checkbox-agree\"]",
+    "position_x": 57.0,
+    "position_y": 810.0,
+    "parent_tag": "label"
+  },
+  "id=submit-btn": {
+    "tag_name": "button",
+    "element_id": "submit-btn",
+    "class_list": [
+      "btn",
+      "btn-primary"
+    ],
+    "visible_text": "Save",
+    "xpath": "//*[@id=\"submit-btn\"]",
+    "position_x": 57.0,
+    "position_y": 853.0,
+    "parent_tag": "div"
+  },
+  "id=reset-btn": {
+    "tag_name": "button",
+    "element_id": "reset-btn",
+    "class_list": [
+      "btn",
+      "btn-secondary"
+    ],
+    "visible_text": "Reset",
+    "xpath": "//*[@id=\"reset-btn\"]",
+    "position_x": 151.0,
+    "position_y": 853.0,
+    "parent_tag": "div"
+  },
+  "id=user-1-name": {
+    "tag_name": "span",
+    "element_id": "user-1-name",
+    "class_list": [],
+    "visible_text": "Anna Klein",
+    "xpath": "//*[@id=\"user-1-name\"]",
+    "position_x": 605.0,
+    "position_y": 577.0,
+    "parent_tag": "td"
+  },
+  "id=user-2-name": {
+    "tag_name": "span",
+    "element_id": "user-2-name",
+    "class_list": [],
+    "visible_text": "Tom Miller",
+    "xpath": "//*[@id=\"user-2-name\"]",
+    "position_x": 605.0,
+    "position_y": 673.0,
+    "parent_tag": "td"
+  },
+  "id=status-1": {
+    "tag_name": "span",
+    "element_id": "status-1",
+    "class_list": [
+      "badge",
+      "badge-success"
+    ],
+    "visible_text": "Completed",
+    "xpath": "//*[@id=\"status-1\"]",
+    "position_x": 840.0,
+    "position_y": 600.0,
+    "parent_tag": "td"
+  },
+  "id=status-3": {
+    "tag_name": "span",
+    "element_id": "status-3",
+    "class_list": [
+      "badge",
+      "badge-warning"
+    ],
+    "visible_text": "Pending",
+    "xpath": "//*[@id=\"status-3\"]",
+    "position_x": 840.0,
+    "position_y": 794.0,
+    "parent_tag": "td"
+  },
+  "id=export-btn": {
+    "tag_name": "button",
+    "element_id": "export-btn",
+    "class_list": [
+      "btn",
+      "btn-outline",
+      "btn-small"
+    ],
+    "visible_text": "Export",
+    "xpath": "//*[@id=\"export-btn\"]",
+    "position_x": 865.0,
+    "position_y": 469.0,
+    "parent_tag": "div"
+  },
+  "id=footer-text": {
+    "tag_name": "p",
+    "element_id": "footer-text",
+    "class_list": [
+      "footer-text"
+    ],
+    "visible_text": "\u00a9 2026 TechPulse. All rights reserved.",
+    "xpath": "//*[@id=\"footer-text\"]",
+    "position_x": 32.0,
+    "position_y": 1049.0,
+    "parent_tag": "footer"
+  },
+  "id=footer-privacy": {
+    "tag_name": "a",
+    "element_id": "footer-privacy",
+    "class_list": [
+      "footer-link"
+    ],
+    "visible_text": "Privacy",
+    "xpath": "//*[@id=\"footer-privacy\"]",
+    "position_x": 710.0,
+    "position_y": 1049.0,
+    "parent_tag": "div"
+  },
+  "id=footer-imprint": {
+    "tag_name": "a",
+    "element_id": "footer-imprint",
+    "class_list": [
+      "footer-link"
+    ],
+    "visible_text": "Imprint",
+    "xpath": "//*[@id=\"footer-imprint\"]",
+    "position_x": 773.0,
+    "position_y": 1049.0,
+    "parent_tag": "div"
+  },
+  "id=footer-contact": {
+    "tag_name": "a",
+    "element_id": "footer-contact",
+    "class_list": [
+      "footer-link"
+    ],
+    "visible_text": "Contact",
+    "xpath": "//*[@id=\"footer-contact\"]",
+    "position_x": 838.0,
+    "position_y": 1049.0,
+    "parent_tag": "div"
+  },
+  "id=main-nav": {
+    "tag_name": "nav",
+    "element_id": "main-nav",
+    "class_list": [
+      "navbar"
+    ],
+    "visible_text": "\u26a1\nTechPulse\nDashboard\nAnalytics\nSettings\n\ud83d\udd14\nOK",
+    "xpath": "//*[@id=\"main-nav\"]",
+    "position_x": 0.0,
+    "position_y": 0.0,
+    "parent_tag": "body"
+  },
+  "id=hero-section": {
+    "tag_name": "header",
+    "element_id": "hero-section",
+    "class_list": [
+      "hero"
+    ],
+    "visible_text": "Welcome back, Okan\nHere is your overview for today.\nCreate Report",
+    "xpath": "//*[@id=\"hero-section\"]",
+    "position_x": 0.0,
+    "position_y": 64.0,
+    "parent_tag": "body"
+  },
+  "id=card-users": {
+    "tag_name": "div",
+    "element_id": "card-users",
+    "class_list": [
+      "stat-card"
+    ],
+    "visible_text": "\ud83d\udc65\n2,847\nActive Users\n+12.5%",
+    "xpath": "//*[@id=\"card-users\"]",
+    "position_x": 32.0,
+    "position_y": 291.0,
+    "parent_tag": "section"
+  },
+  "id=activity-table": {
+    "tag_name": "table",
+    "element_id": "activity-table",
+    "class_list": [
+      "data-table"
+    ],
+    "visible_text": "USER ACTION DATE STATUS\nAK\nAnna Klein\nOrder placed Feb 23, 2026 Completed\nTM\nTom Miller\nProfile updated Feb 22, 2026 In Progress\nLS\nLisa Schmidt\nPayment received Feb 21, 2026 Pending\nJW\nJonas Weber\nAccount created Feb 20, 2026 Completed",
+    "xpath": "//*[@id=\"activity-table\"]",
+    "position_x": 545.0,
+    "position_y": 519.0,
+    "parent_tag": "section"
+  },
+  "id=main-footer": {
+    "tag_name": "footer",
+    "element_id": "main-footer",
+    "class_list": [
+      "footer"
+    ],
+    "visible_text": "\u00a9 2026 TechPulse. All rights reserved.\nPrivacy\nImprint\nContact",
+    "xpath": "//*[@id=\"main-footer\"]",
+    "position_x": 0.0,
+    "position_y": 1024.0,
+    "parent_tag": "body"
+  },
+  "id=nav-home": {
+    "tag_name": "a",
+    "element_id": "nav-home",
+    "class_list": [
+      "nav-link",
+      "active"
+    ],
+    "visible_text": "Home",
+    "xpath": "//*[@id=\"nav-home\"]",
+    "position_x": 288.0,
+    "position_y": 9.0,
+    "parent_tag": "div"
+  }
+}
