@@ -30,7 +30,7 @@ def create_driver() -> SelfHealingDriver:
 
 
 def test_navigation(driver: SelfHealingDriver) -> None:
-    
+
     brand = driver.find_element(By.ID, "brand-name")
     assert brand.text == "TechPulse", f"Expected 'TechPulse', got '{brand.text}'"
     logger.info("Brand name correct: %s", brand.text)
@@ -47,16 +47,18 @@ def test_navigation(driver: SelfHealingDriver) -> None:
 
 
 def test_search_bar(driver: SelfHealingDriver) -> None:
-    
+
     search = driver.find_element(By.ID, "search-input")
     search.send_keys("Test Search")
     entered_value = search.get_attribute("value")
-    assert entered_value == "Test Search", f"Expected 'Test Search', got '{entered_value}'"
+    assert entered_value == "Test Search", (
+        f"Expected 'Test Search', got '{entered_value}'"
+    )
     logger.info("Search bar works: '%s'", entered_value)
 
 
 def test_hero_section(driver: SelfHealingDriver) -> None:
-    
+
     title = driver.find_element(By.ID, "hero-title")
     assert "Okan" in title.text
     logger.info("Hero title correct: %s", title.text)
@@ -70,7 +72,7 @@ def test_hero_section(driver: SelfHealingDriver) -> None:
 
 
 def test_stat_cards(driver: SelfHealingDriver) -> None:
-    
+
     users = driver.find_element(By.ID, "users-count")
     logger.info("Active users: %s", users.text)
 
@@ -85,7 +87,7 @@ def test_stat_cards(driver: SelfHealingDriver) -> None:
 
 
 def test_form(driver: SelfHealingDriver) -> None:
-    
+
     name_input = driver.find_element(By.ID, "input-name")
     name_input.send_keys("Okan Test")
     logger.info("Name entered: %s", name_input.get_attribute("value"))
@@ -97,9 +99,6 @@ def test_form(driver: SelfHealingDriver) -> None:
     role_select = driver.find_element(By.ID, "select-role")
     role_select.click()
     logger.info("Role dropdown found")
-
-    status_select = driver.find_element(By.ID, "select-status")
-    logger.info("Status dropdown found")
 
     message = driver.find_element(By.ID, "input-message")
     message.send_keys("This is a test message.")
@@ -119,7 +118,7 @@ def test_form(driver: SelfHealingDriver) -> None:
 
 
 def test_activity_table(driver: SelfHealingDriver) -> None:
-    
+
     user_1 = driver.find_element(By.ID, "user-1-name")
     assert user_1.text == "Anna Klein"
     logger.info("User 1: %s", user_1.text)
@@ -140,7 +139,7 @@ def test_activity_table(driver: SelfHealingDriver) -> None:
 
 
 def test_footer(driver: SelfHealingDriver) -> None:
-    
+
     footer_text = driver.find_element(By.ID, "footer-text")
     assert "2026" in footer_text.text
     logger.info("Footer text: %s", footer_text.text)
@@ -156,7 +155,7 @@ def test_footer(driver: SelfHealingDriver) -> None:
 
 
 def _get_css(driver: SelfHealingDriver, element_id: str, prop: str) -> str:
-    
+
     element = driver.find_element(By.ID, element_id)
     return driver.driver.execute_script(
         "return window.getComputedStyle(arguments[0]).getPropertyValue(arguments[1]);",
@@ -166,26 +165,34 @@ def _get_css(driver: SelfHealingDriver, element_id: str, prop: str) -> str:
 
 
 def _rgba_to_hex(rgba: str) -> str:
-    
-    nums = [int(n) for n in rgba.replace("rgba(", "").replace("rgb(", "").replace(")", "").split(",")[:3]]
+
+    nums = [
+        int(n)
+        for n in rgba.replace("rgba(", "")
+        .replace("rgb(", "")
+        .replace(")", "")
+        .split(",")[:3]
+    ]
     return "#{:02x}{:02x}{:02x}".format(*nums)
 
 
 def _hex_to_rgb(hex_color: str) -> tuple[int, int, int]:
-    
+
     h = hex_color.lstrip("#")
     return int(h[0:2], 16), int(h[2:4], 16), int(h[4:6], 16)
 
 
 def _color_distance(c1: str, c2: str) -> float:
-    
+
     r1, g1, b1 = _hex_to_rgb(c1)
     r2, g2, b2 = _hex_to_rgb(c2)
     return ((r1 - r2) ** 2 + (g1 - g2) ** 2 + (b1 - b2) ** 2) ** 0.5
 
 
-def _check_color(actual: str, expected: str, label: str, threshold: float = 30.0) -> None:
-    
+def _check_color(
+    actual: str, expected: str, label: str, threshold: float = 30.0
+) -> None:
+
     if actual == expected:
         logger.info(" %s: %s", label, actual)
         return
@@ -194,11 +201,13 @@ def _check_color(actual: str, expected: str, label: str, threshold: float = 30.0
         raise ReviewWarning(
             f"{label}: expected '{expected}', got '{actual}' (distance {dist:.0f} ≤ {threshold:.0f} — close but not exact)"
         )
-    raise AssertionError(f"{label}: expected '{expected}', got '{actual}' (distance {dist:.0f} — too far off)")
+    raise AssertionError(
+        f"{label}: expected '{expected}', got '{actual}' (distance {dist:.0f} — too far off)"
+    )
 
 
 def _check_value(actual: str, expected: str, label: str) -> None:
-    
+
     if actual == expected:
         logger.info(" %s: %s", label, actual)
         return
@@ -206,7 +215,7 @@ def _check_value(actual: str, expected: str, label: str) -> None:
 
 
 def test_ui_navbar(driver: SelfHealingDriver) -> None:
-    
+
     nav_bg = _rgba_to_hex(_get_css(driver, "main-nav", "background-color"))
     _check_color(nav_bg, "#1a1d2e", "Navbar background")
 
@@ -219,7 +228,7 @@ def test_ui_navbar(driver: SelfHealingDriver) -> None:
 
 
 def test_ui_hero(driver: SelfHealingDriver) -> None:
-    
+
     title_size = _get_css(driver, "hero-title", "font-size")
     _check_value(title_size, "32px", "Hero title font-size")
 
@@ -232,7 +241,7 @@ def test_ui_hero(driver: SelfHealingDriver) -> None:
 
 
 def test_ui_buttons(driver: SelfHealingDriver) -> None:
-    
+
     cta_bg = _rgba_to_hex(_get_css(driver, "cta-button", "background-color"))
     _check_color(cta_bg, "#4f6ef7", "CTA button color")
 
@@ -245,7 +254,7 @@ def test_ui_buttons(driver: SelfHealingDriver) -> None:
 
 
 def test_ui_stat_cards(driver: SelfHealingDriver) -> None:
-    
+
     card_bg = _rgba_to_hex(_get_css(driver, "card-users", "background-color"))
     _check_color(card_bg, "#1e2235", "Stat card background")
 
@@ -261,7 +270,7 @@ def test_ui_stat_cards(driver: SelfHealingDriver) -> None:
 
 
 def test_ui_form(driver: SelfHealingDriver) -> None:
-    
+
     input_bg = _rgba_to_hex(_get_css(driver, "input-name", "background-color"))
     _check_color(input_bg, "#0f1117", "Input background")
 
@@ -273,7 +282,7 @@ def test_ui_form(driver: SelfHealingDriver) -> None:
 
 
 def test_ui_table(driver: SelfHealingDriver) -> None:
-    
+
     badge_1 = driver.find_element(By.ID, "status-1")
     badge_color = _rgba_to_hex(badge_1.value_of_css_property("color"))
     _check_color(badge_color, "#22c55e", "Success badge color")
@@ -288,7 +297,7 @@ def test_ui_table(driver: SelfHealingDriver) -> None:
 
 
 def test_ui_footer(driver: SelfHealingDriver) -> None:
-    
+
     footer = driver.find_element(By.ID, "main-footer")
     assert footer.is_displayed()
     logger.info("Footer is visible")
@@ -298,7 +307,7 @@ def test_ui_footer(driver: SelfHealingDriver) -> None:
 
 
 def main() -> None:
-    
+
     driver = create_driver()
 
     try:

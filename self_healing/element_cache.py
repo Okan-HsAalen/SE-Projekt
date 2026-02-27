@@ -30,7 +30,9 @@ class ElementCache:
     def _save_to_disk(self) -> None:
         data = {key: asdict(features) for key, features in self._registry.items()}
         self.cache_path.write_text(json.dumps(data, indent=2), encoding="utf-8")
-        logger.debug("Element cache saved to %s (%d entries)", self.cache_path, len(data))
+        logger.debug(
+            "Element cache saved to %s (%d entries)", self.cache_path, len(data)
+        )
 
     def _load_from_disk(self) -> None:
         if not self.cache_path.exists():
@@ -40,7 +42,11 @@ class ElementCache:
             raw = json.loads(self.cache_path.read_text(encoding="utf-8"))
             for key, attrs in raw.items():
                 self._registry[key] = ElementFeatures(**attrs)
-            logger.info("Element cache loaded: %d entries from %s", len(self._registry), self.cache_path)
+            logger.info(
+                "Element cache loaded: %d entries from %s",
+                len(self._registry),
+                self.cache_path,
+            )
         except (json.JSONDecodeError, TypeError, KeyError) as error:
             logger.warning("Could not load element cache: %s — starting fresh", error)
             self._registry = {}

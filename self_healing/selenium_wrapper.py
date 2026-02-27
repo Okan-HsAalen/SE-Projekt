@@ -4,13 +4,12 @@ import logging
 from typing import Optional
 
 from selenium.common.exceptions import NoSuchElementException
-from selenium.webdriver.common.by import By
 from selenium.webdriver.remote.webdriver import WebDriver
 from selenium.webdriver.remote.webelement import WebElement
 
 from .decision_engine import ConfidenceDecisionEngine, HealingDecision
 from .element_cache import ElementCache
-from .feature_extractor import ElementFeatures, FeatureExtractor
+from .feature_extractor import FeatureExtractor
 from .ml_classifier import MachineLearningClassifier
 from .self_healing_engine import SelfHealingEngine
 from .similarity_engine import SimilarityEngine
@@ -64,7 +63,9 @@ class SelfHealingDriver:
             self._register_element(locator_key, element)
             return element
         except NoSuchElementException:
-            logger.warning("Element not found: %s. Attempting self-healing...", locator_key)
+            logger.warning(
+                "Element not found: %s. Attempting self-healing...", locator_key
+            )
             return self._attempt_healing(locator_key)
 
     def get(self, url: str) -> None:
@@ -112,5 +113,7 @@ class SelfHealingDriver:
                 f"Self-healing produced no candidate for '{locator_key}'."
             )
 
-        logger.info("Self-healing succeeded for '%s': %s", locator_key, result.decision.message)
+        logger.info(
+            "Self-healing succeeded for '%s': %s", locator_key, result.decision.message
+        )
         return result.best_candidate

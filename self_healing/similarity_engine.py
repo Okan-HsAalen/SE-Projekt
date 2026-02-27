@@ -41,7 +41,9 @@ class SimilarityEngine:
         self, original: ElementFeatures, candidate: ElementFeatures
     ) -> SimilarityScore:
         id_sim = self._levenshtein_similarity(original.element_id, candidate.element_id)
-        text_sim = self._levenshtein_similarity(original.visible_text, candidate.visible_text)
+        text_sim = self._levenshtein_similarity(
+            original.visible_text, candidate.visible_text
+        )
         class_sim = self._jaccard_similarity(original.class_list, candidate.class_list)
         pos_sim = self._position_similarity(original, candidate)
 
@@ -81,8 +83,10 @@ class SimilarityEngine:
         return len(intersection) / len(union)
 
     @staticmethod
-    def _position_similarity(original: ElementFeatures, candidate: ElementFeatures) -> float:
+    def _position_similarity(
+        original: ElementFeatures, candidate: ElementFeatures
+    ) -> float:
         dx = original.position_x - candidate.position_x
         dy = original.position_y - candidate.position_y
-        distance = (dx ** 2 + dy ** 2) ** 0.5
+        distance = (dx**2 + dy**2) ** 0.5
         return max(0.0, 1.0 - distance / MAX_POSITION_DISTANCE)

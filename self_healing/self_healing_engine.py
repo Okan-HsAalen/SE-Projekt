@@ -55,9 +55,13 @@ class SelfHealingEngine:
         )
 
         decision = self.decision_engine.evaluate(best_probability)
-        logger.info("Healing decision: %s — %s", decision.decision.value, decision.message)
+        logger.info(
+            "Healing decision: %s — %s", decision.decision.value, decision.message
+        )
 
-        resolved_element = best_element if decision.decision != HealingDecision.FAIL else None
+        resolved_element = (
+            best_element if decision.decision != HealingDecision.FAIL else None
+        )
 
         return HealingResult(
             original_features=original_features,
@@ -77,7 +81,9 @@ class SelfHealingEngine:
 
         for candidate in candidates:
             candidate_features = self.feature_extractor.extract(candidate)
-            score = self.similarity_engine.compute(original_features, candidate_features)
+            score = self.similarity_engine.compute(
+                original_features, candidate_features
+            )
             probability = self.classifier.predict_probability(score)
 
             if probability > best_probability:

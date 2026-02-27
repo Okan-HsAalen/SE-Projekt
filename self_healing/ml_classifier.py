@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import logging
 from pathlib import Path
-from typing import Optional
 
 import joblib
 import numpy as np
@@ -15,7 +14,12 @@ from .similarity_engine import SimilarityScore
 
 logger = logging.getLogger(__name__)
 
-FEATURE_NAMES = ["id_similarity", "text_similarity", "class_similarity", "position_similarity"]
+FEATURE_NAMES = [
+    "id_similarity",
+    "text_similarity",
+    "class_similarity",
+    "position_similarity",
+]
 DEFAULT_MODEL_PATH = Path(__file__).parent / "self_healing_model.pkl"
 TEST_SPLIT_RATIO = 0.2
 RANDOM_STATE = 42
@@ -70,7 +74,14 @@ class MachineLearningClassifier:
     @staticmethod
     def _to_feature_vector(score: SimilarityScore) -> np.ndarray:
         return np.array(
-            [[score.id_similarity, score.text_similarity, score.class_similarity, score.position_similarity]]
+            [
+                [
+                    score.id_similarity,
+                    score.text_similarity,
+                    score.class_similarity,
+                    score.position_similarity,
+                ]
+            ]
         )
 
     @staticmethod

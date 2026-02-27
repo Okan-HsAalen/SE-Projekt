@@ -14,7 +14,9 @@ POSITIVE_RATIO = 0.5
 NOISE_SCALE = 0.1
 
 
-def generate_synthetic_data(sample_count: int = SAMPLE_COUNT) -> tuple[np.ndarray, np.ndarray]:
+def generate_synthetic_data(
+    sample_count: int = SAMPLE_COUNT,
+) -> tuple[np.ndarray, np.ndarray]:
     """Generate synthetic training data simulating element match/mismatch scenarios.
 
     Positive samples (match=1): high similarity values.
@@ -28,10 +30,12 @@ def generate_synthetic_data(sample_count: int = SAMPLE_COUNT) -> tuple[np.ndarra
     negative_features = _generate_negative_samples(rng, negative_count)
 
     features = np.vstack([positive_features, negative_features])
-    labels = np.concatenate([
-        np.ones(positive_count, dtype=int),
-        np.zeros(negative_count, dtype=int),
-    ])
+    labels = np.concatenate(
+        [
+            np.ones(positive_count, dtype=int),
+            np.zeros(negative_count, dtype=int),
+        ]
+    )
 
     shuffle_indices = rng.permutation(sample_count)
     return features[shuffle_indices], labels[shuffle_indices]
@@ -62,13 +66,17 @@ def train_and_save_model(
     classifier = MachineLearningClassifier(algorithm=algorithm)
     metrics = classifier.train(features, labels)
 
-    print(f"Training complete — Accuracy: {metrics['accuracy']:.3f} | "
-          f"Precision: {metrics['precision']:.3f} | Recall: {metrics['recall']:.3f}")
+    print(
+        f"Training complete — Accuracy: {metrics['accuracy']:.3f} | "
+        f"Precision: {metrics['precision']:.3f} | Recall: {metrics['recall']:.3f}"
+    )
 
     classifier.save(model_path)
     return classifier
 
 
 if __name__ == "__main__":
-    logging.basicConfig(level=logging.INFO, format="%(levelname)s — %(name)s — %(message)s")
+    logging.basicConfig(
+        level=logging.INFO, format="%(levelname)s — %(name)s — %(message)s"
+    )
     train_and_save_model()
