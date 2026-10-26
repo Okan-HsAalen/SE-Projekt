@@ -63,14 +63,24 @@ UI-Tests brechen häufig, wenn sich Element-Attribute wie `id`, `class` oder Pos
 
 ## Installation
 
+Alle Befehle werden im Repository-Root ausgeführt (dem Ordner, der `self_healing/` enthält),
+weil das Paket über `python -m self_healing.<modul>` gestartet wird.
+
 ```bash
 # Repository klonen
-git clone <repository-url>
-cd self_healing
+git clone https://github.com/Okan-HsAalen/SE-Projekt.git
+cd SE-Projekt
+
+# Virtuelle Umgebung anlegen und aktivieren (macOS/Linux)
+python3 -m venv .venv
+source .venv/bin/activate
 
 # Abhängigkeiten installieren
-pip install -r requirements.txt
+pip install -r self_healing/requirements.txt
 ```
+
+Den passenden ChromeDriver lädt Selenium (≥ 4.6) beim ersten Start automatisch herunter;
+installiert sein muss nur Google Chrome.
 
 ### Abhängigkeiten
 
@@ -151,6 +161,22 @@ Führt **14 automatisierte Tests** gegen die mitgelieferte Website (`website/ind
 | UI Footer | Sichtbarkeit, Textfarbe |
 
 Die Ergebnisse werden in drei Kategorien ausgegeben: **passed**, **review** (kleine Abweichung, manuelle Prüfung nötig) und **failed**.
+
+### 5. Self-Healing an der Website zeigen
+
+1. `python -m self_healing.my_test` mit der unveränderten `website/index.html` ausführen. Dabei
+   werden die aktuellen Fingerprints aller Elemente im Cache gespeichert. Das gilt auch nach
+   `example_test`, das den Eintrag `id=submit-btn` mit seiner eigenen Demo-Seite überschreibt.
+2. Den Save-Button in `website/index.html` nach einem der Szenarien aus dem Kommentar darunter ändern:
+
+   | Änderung | Erwartete Entscheidung |
+   |---|---|
+   | `id="save-btn"` (nur die ID ändert sich) | `AUTO_HEAL` |
+   | `id="confirm-save"` und Text `Save and submit` | `REVIEW` (Element wird gefunden; der Form-Test scheitert danach an seiner Text-Assertion `== "Save"`) |
+   | Button durch `<div id="xyz-99" class="wrapper container">Confirm and proceed</div>` ersetzen | `FAIL` |
+
+3. `python -m self_healing.my_test` erneut ausführen. Das Log zeigt die Healing-Entscheidung mit Konfidenz.
+4. Die Änderung wieder zurücknehmen.
 
 ## Ähnlichkeitsberechnung
 
